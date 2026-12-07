@@ -133,7 +133,7 @@ Sau khi Quân chọn, Dobby dựng một trang mẫu tĩnh (chỉ Home với ả
 
 | Phần | Chọn | Vì sao |
 | --- | --- | --- |
-| Khung web | Next.js 15 (App Router) + TypeScript | Vercel làm ra Next.js nên deploy không phải cấu hình; trang dựng sẵn ở server nên nhanh trên điện thoại. |
+| Khung web | Next.js 15 (từ bản 15.2.3, App Router) + TypeScript; Supabase ở vùng Sydney `ap-southeast-2`, hàm Vercel ở `syd1` | Vercel làm ra Next.js nên deploy không phải cấu hình; trang dựng sẵn ở server nên nhanh trên điện thoại. |
 | Giao diện | CSS thuần với biến màu (CSS custom properties), không thư viện component | Trang ít, nhẹ; tránh vẻ "template". |
 | Dữ liệu | Supabase Postgres, bật Row Level Security mọi bảng | Theo đề bài. |
 | Ảnh | Supabase Storage, bucket `project-images` đọc công khai, chỉ admin ghi | Theo đề bài. |
@@ -155,7 +155,7 @@ Sau khi Quân chọn, Dobby dựng một trang mẫu tĩnh (chỉ Home với ả
 
 ### Quy tắc Row Level Security
 
-- Khách (vai `anon`): **đọc** dự án và ảnh có `is_published = true`, đọc `building_types`, `site_settings`; **chỉ chèn** vào `enquiries`, không đọc, không sửa, không xoá.
+- Khách (vai `anon`): **đọc** dự án và ảnh có `is_published = true`, đọc `building_types`, `site_settings`; **không** đọc, chèn, sửa hay xoá `enquiries` qua API. Enquiry chỉ được ghi từ server, qua hàm `submit_enquiry()` (`SECURITY DEFINER`) sau khi server đã kiểm dữ liệu, honeypot và giới hạn số lần (bảng `rate_limits`, không vai công khai nào đọc ghi được). Sửa ngày 2026-12-07 theo kế hoạch Quân duyệt.
 - Admin (người đăng nhập có tên trong `admins`): đọc, ghi mọi bảng; đọc `enquiries`.
 - Khoá `service_role` chỉ dùng trong mã server cho việc tạo cỡ ảnh, nằm trong một tệp có `import 'server-only'` để Next.js báo lỗi nếu nó lọt vào mã trình duyệt.
 
@@ -205,13 +205,13 @@ TypeScript chặt (`strict`), tên tệp kebab-case, component PascalCase, chú 
 ```ts
 // lib/projects.ts
 import 'server-only';
-import { createServerClient } from '@/lib/supabase/server';
+import { createPublicClient } from '@/lib/supabase/public';
 
 export async function getPublishedProjects(typeSlug?: string) {
-  const supabase = await createServerClient(); // anon key + RLS, never service role
+  const supabase = createPublicClient(); // anon key + RLS, no cookies, never service role
   let query = supabase
     .from('projects')
-    .select('slug, title, suburb, year, building_types(slug, label), cover:project_images!cover_image_id(storage_path, alt_text, width, height)')
+    .select('slug, title, suburb, year, building_types!inner(slug, label), cover:project_images!cover_image_id(storage_path, alt_text, width, height)')
     .eq('is_published', true)
     .order('sort_order');
   if (typeSlug) query = query.eq('building_types.slug', typeSlug);

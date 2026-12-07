@@ -76,9 +76,10 @@ Hai phiên không sửa cùng một tệp trong cùng một lượt.
 | Chặng | Tình trạng | Cổng | Ghi chú |
 | --- | --- | --- | --- |
 | 1 – Đặc tả | xong | Quân duyệt 14:41 | `SPEC.md` |
-| 2 – Kế hoạch | bản nháp xong, chờ Quân duyệt | agent riêng đã rà | `tasks/plan.md`, `tasks/todo.md` |
+| 2 – Kế hoạch | xong | Quân duyệt 14:49 | `tasks/plan.md`, `tasks/todo.md` |
+| 3a – Bản nháp hai trang | xong, chờ Quân xem | Dobby tự soát | `app/page.tsx`, `app/projects/[slug]/page.tsx`, `lib/demo-projects.ts` |
 
-- **Việc kế tiếp:** Quân đọc `tasks/plan.md` (nhất là mục "Ba chỗ kế hoạch xin sửa đặc tả" và "Thư viện sẽ cài"). Khi Quân duyệt, phiên tiếp theo ghi lời duyệt vào Nhật ký, sửa `SPEC.md` theo ba chỗ đó, rồi bắt đầu T1 trong `tasks/todo.md`. Q8 (gói Vercel, Supabase) chỉ cần trước cổng ship.
+- **Việc kế tiếp:** Quân xem bản nháp hai trang (chạy `npm run build` rồi `npm run start`, mở http://localhost:3000; ảnh nằm ở `public/demo/`, không có trên git). Sau đó quay lại `tasks/todo.md` từ T1 (phần còn thiếu: Vitest, Playwright, GitHub Actions) và T2. Ghi chú cho T1: TypeScript 6 cần `noUncheckedSideEffectImports: false`; `.npmrc` (bộ nhớ đệm npm trên ổ E) không đưa lên git.
 
 # Nhật ký
 
@@ -86,3 +87,5 @@ Hai phiên không sửa cùng một tệp trong cùng một lượt.
 - 2026-12-07 14:38: Quân trả lời bằng nút bấm: Q1 "B – Sa thạch, bến cảng"; Q2 "harrydesignstudio.com"; Q3 "Portfolio HDS + render"; Q4 "info@… , còn lại giữ"; Q5 "cứ ghi mặc định default trước"; Q6 "Bỏ cả hai trang"; Q7 "Có, qua Resend"; repo "Để công khai, cho push". Q8 chưa trả lời. Đặc tả vẫn chờ Quân duyệt.
 - 2026-12-07 14:41: Quân duyệt đặc tả: "Duyệt đặc tả". Dobby bắt đầu chặng 2 (kế hoạch).
 - 2026-12-07 14:47: Dobby viết `tasks/plan.md`, `tasks/todo.md`; một agent riêng rà kế hoạch so với đặc tả, tìm ra lỗ hổng chèn thẳng vào `enquiries`, công cụ kiểm bị Deployment Protection chặn, mẫu lọc sai, thiếu trang Services và About; Dobby đã sửa kế hoạch theo các điểm đó.
+- 2026-12-07 14:49: Quân duyệt kế hoạch: "Duyệt kế hoạch". Dobby sửa `SPEC.md` theo ba chỗ trong `tasks/plan.md` (anon không chèn thẳng `enquiries`; mẫu lọc dùng `!inner` và client không cookie; vùng Sydney, Next.js từ 15.2.3). Bắt đầu chặng 3, việc T1.
+- 2026-12-07 15:31: Quân: "chỉ cần cho tôi 1 bản nháp 1-2 trang key để tôi show up trước. Còn lại có thể để sau". Dobby dựng trước Home và La Casa Rose Bay bằng dữ liệu tĩnh, theo hướng B. Folder `Portfolio HDS` không có trong TMF-Shared/Marketing; Quân chọn "Tải ảnh từ trang Jimdo". Dobby tải 21 ảnh vào `public/demo/` (bỏ qua trong git), không dùng hai tờ bản vẽ có dấu certifier. Đo: Home 83 từ; ảnh phủ 99% (1440×900) và 100% (375×812).

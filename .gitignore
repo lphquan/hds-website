@@ -10,3 +10,7 @@ playwright-report/
 test-results/
 .lighthouseci/
 .DS_Store
+public/demo/
+tsconfig.tsbuildinfo
+.npmrc
+next-env.d.ts
