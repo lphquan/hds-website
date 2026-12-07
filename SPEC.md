@@ -310,7 +310,7 @@ Các mục dưới đây ghi lại quyết định Quân đưa ra sau khi duyệ
 
 **Câu hỏi mở sinh ra từ các thay đổi trên:**
 
-- **ĐK2 (dưới 120 từ) va với chữ của trang Wix.** Trang chủ giữ nguyên chữ của Wix hiện có 268 từ. Cần Quân chọn: nới ĐK2, hay rút chữ trang chủ (đoạn About Us và Quick Links chuyển sang trang About và Services).
+- **ĐK2 (dưới 120 từ): đã xử lý (16:27).** Quân chọn: "Chuyển bớt chữ sang trang khác". Đoạn About Us chuyển nguyên văn sang `/about`, Quick Links chuyển nguyên văn sang `/services`, form liên hệ chuyển sang `/contact`; có thêm `/projects` (chưa có bộ lọc, việc T6). Trang chủ còn 95 từ theo cách đếm ở mục 0. Menu theo mục 3: Projects, Services, About, Contact.
 - **ĐK1 (ảnh phủ màn hình đầu).** Ảnh vẫn phủ cả màn hình đầu, nhưng khung chữ trắng của Wix che khoảng một phần ba ảnh. Dobby coi là vẫn đạt, vì thứ đầu tiên thấy là ảnh có tiêu đề nằm trên, không phải một đoạn văn; Quân xác nhận khi xem.
 
 ## Câu hỏi còn mở

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ContactSection, SiteFooter, SiteHeader } from '@/components/site-chrome';
+import { ContactBand, SiteFooter, SiteHeader } from '@/components/site-chrome';
 import { getProject, projects, type ProjectImage } from '@/lib/portfolio';
 import styles from '../../site.module.css';
 
@@ -69,12 +69,12 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
         </section>
 
         <nav className={`${styles.wrap} ${styles.projectFoot}`} aria-label="More projects">
-          <Link className={styles.button} href="/#projects">
+          <Link className={styles.button} href="/projects">
             All projects
           </Link>
         </nav>
 
-        <ContactSection />
+        <ContactBand />
       </main>
       <SiteFooter />
     </>
