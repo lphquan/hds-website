@@ -75,12 +75,14 @@ Hai phiên không sửa cùng một tệp trong cùng một lượt.
 
 | Chặng | Tình trạng | Cổng | Ghi chú |
 | --- | --- | --- | --- |
-| 1 – Đặc tả | bản nháp xong, chờ Quân duyệt | – | `SPEC.md` |
-| 2 – Kế hoạch | chưa bắt đầu | – | |
+| 1 – Đặc tả | xong | Quân duyệt 14:41 | `SPEC.md` |
+| 2 – Kế hoạch | bản nháp xong, chờ Quân duyệt | agent riêng đã rà | `tasks/plan.md`, `tasks/todo.md` |
 
-- **Việc kế tiếp:** Quân đọc `SPEC.md` và chọn Q8 (gói Vercel, Supabase; mục 13). Khi Quân nói "duyệt đặc tả", phiên tiếp theo ghi lời duyệt vào Nhật ký, cập nhật Giả định, rồi chạy `/agent-skills:plan` và DỪNG chờ Quân duyệt kế hoạch.
+- **Việc kế tiếp:** Quân đọc `tasks/plan.md` (nhất là mục "Ba chỗ kế hoạch xin sửa đặc tả" và "Thư viện sẽ cài"). Khi Quân duyệt, phiên tiếp theo ghi lời duyệt vào Nhật ký, sửa `SPEC.md` theo ba chỗ đó, rồi bắt đầu T1 trong `tasks/todo.md`. Q8 (gói Vercel, Supabase) chỉ cần trước cổng ship.
 
 # Nhật ký
 
 - 2026-12-07 14:32: Dobby đọc trang Jimdo (từ chối cookie không cần thiết), xem ba website tham khảo, viết `SPEC.md`, lập tệp này. Phát hiện repo GitHub đang công khai nên chưa push.
 - 2026-12-07 14:38: Quân trả lời bằng nút bấm: Q1 "B – Sa thạch, bến cảng"; Q2 "harrydesignstudio.com"; Q3 "Portfolio HDS + render"; Q4 "info@… , còn lại giữ"; Q5 "cứ ghi mặc định default trước"; Q6 "Bỏ cả hai trang"; Q7 "Có, qua Resend"; repo "Để công khai, cho push". Q8 chưa trả lời. Đặc tả vẫn chờ Quân duyệt.
+- 2026-12-07 14:41: Quân duyệt đặc tả: "Duyệt đặc tả". Dobby bắt đầu chặng 2 (kế hoạch).
+- 2026-12-07 14:47: Dobby viết `tasks/plan.md`, `tasks/todo.md`; một agent riêng rà kế hoạch so với đặc tả, tìm ra lỗ hổng chèn thẳng vào `enquiries`, công cụ kiểm bị Deployment Protection chặn, mẫu lọc sai, thiếu trang Services và About; Dobby đã sửa kế hoạch theo các điểm đó.
