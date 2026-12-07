@@ -31,11 +31,12 @@ Xem `SPEC.md` mục 11 (ĐK1 đến ĐK9).
 
 | Giả định | Dùng ở đâu | Quân xác nhận chưa |
 | --- | --- | --- |
-| Hướng thẩm mỹ B nếu Quân chưa chọn | Chặng 3 | chưa |
+| Hướng thẩm mỹ B | Chặng 3 | Quân chọn B, 07/12/2026 |
 | Chỉ ghi suburb, không ghi số nhà của dự án | Lược đồ, trang dự án | chưa |
-| Render do HDS làm được tính là ảnh thật, có nhãn "Render" | Ảnh | chưa |
+| Render do HDS làm được tính là ảnh thật, có nhãn "Render" | Ảnh | Quân chọn "Portfolio HDS + render", 07/12/2026 |
 | Bỏ Google Analytics | Privacy, Performance | chưa |
-| Testimonial và Recruitment bỏ trang riêng | Cấu trúc trang | chưa |
+| Testimonial và Recruitment bỏ trang riêng | Cấu trúc trang | Quân chọn "Bỏ cả hai trang", 07/12/2026 |
+| Quản trị viên: Quân + một người HDS chỉ định | Auth, bảng `admins` | tạm, Quân: "cứ ghi mặc định default trước" |
 | Giữ Supabase thức bằng Vercel Cron thay vì gói Pro | Hạ tầng | chưa |
 
 # Lộ trình
@@ -53,7 +54,7 @@ Xem `SPEC.md` mục 11 (ĐK1 đến ĐK9).
 
 ## Chặng 3 trở đi – Dựng, kiểm, rà
 
-Sẽ điền khi kế hoạch được duyệt. Mỗi lát xong thì push lên GitHub (sau khi repo đã riêng tư).
+Sẽ điền khi kế hoạch được duyệt. Mỗi lát xong thì push lên GitHub (repo công khai theo lựa chọn của Quân).
 
 ## Chặng cuối – Trình Quân duyệt (cổng ship)
 
@@ -77,8 +78,9 @@ Hai phiên không sửa cùng một tệp trong cùng một lượt.
 | 1 – Đặc tả | bản nháp xong, chờ Quân duyệt | – | `SPEC.md` |
 | 2 – Kế hoạch | chưa bắt đầu | – | |
 
-- **Việc kế tiếp:** Quân đọc `SPEC.md`, trả lời Q1–Q8 và chuyển repo GitHub sang Private. Khi Quân nói "duyệt đặc tả", phiên tiếp theo ghi lời duyệt vào Nhật ký, cập nhật Giả định, rồi chạy `/agent-skills:plan` và DỪNG chờ Quân duyệt kế hoạch.
+- **Việc kế tiếp:** Quân đọc `SPEC.md` và chọn Q8 (gói Vercel, Supabase; mục 13). Khi Quân nói "duyệt đặc tả", phiên tiếp theo ghi lời duyệt vào Nhật ký, cập nhật Giả định, rồi chạy `/agent-skills:plan` và DỪNG chờ Quân duyệt kế hoạch.
 
 # Nhật ký
 
 - 2026-12-07 14:32: Dobby đọc trang Jimdo (từ chối cookie không cần thiết), xem ba website tham khảo, viết `SPEC.md`, lập tệp này. Phát hiện repo GitHub đang công khai nên chưa push.
+- 2026-12-07 14:38: Quân trả lời bằng nút bấm: Q1 "B – Sa thạch, bến cảng"; Q2 "harrydesignstudio.com"; Q3 "Portfolio HDS + render"; Q4 "info@… , còn lại giữ"; Q5 "cứ ghi mặc định default trước"; Q6 "Bỏ cả hai trang"; Q7 "Có, qua Resend"; repo "Để công khai, cho push". Q8 chưa trả lời. Đặc tả vẫn chờ Quân duyệt.

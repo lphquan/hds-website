@@ -141,6 +141,7 @@ Sau khi Quân chọn, Dobby dựng một trang mẫu tĩnh (chỉ Home với ả
 | Xử lý ảnh | Lúc admin tải ảnh lên, server dùng thư viện `sharp` tạo sẵn ba cỡ (640, 1280, 2048 px) dạng AVIF và WebP, lưu vào Storage | Ảnh gọn là điều kiện số một để đạt Lighthouse 90; tạo sẵn một lần thì không tốn phí biến đổi ảnh theo lượt xem của Vercel hay Supabase. |
 | Cập nhật không deploy lại | Trang công khai lưu đệm (cache); khi admin lưu, server gọi `revalidatePath` cho đúng các trang liên quan | Dự án mới hiện ngay mà không deploy. |
 | Kiểm thử | Vitest (hàm), Playwright (luồng trên trình duyệt), Lighthouse CI (điểm) | |
+| Email báo enquiry | Resend (Quân tạo tài khoản đứng tên mình; khoá API chỉ ở server) | Quân chọn Q7. |
 | Form chống spam | Ô bẫy ẩn (honeypot) + giới hạn số lần gửi theo IP ở server | Không cần dịch vụ ngoài trong V1. |
 
 ### Dữ liệu (bản phác, chi tiết ở kế hoạch)
@@ -260,16 +261,16 @@ export async function getPublishedProjects(typeSlug?: string) {
 
 Các câu này được hỏi bằng nút bấm ngay sau khi Quân đọc đặc tả. Câu nào Quân chưa trả lời thì Dobby đi theo lựa chọn có chữ "(đề xuất)".
 
-| Mã | Câu hỏi | Lựa chọn đề xuất của Dobby |
-| --- | --- | --- |
-| Q1 | Hướng thẩm mỹ A, B hay C | B |
-| Q2 | Tên miền | `harrydesignstudio.com` (email trên trang cũ dùng tên miền này); chỉ gắn ở cổng ship |
-| Q3 | Ảnh lấy ở đâu; render do HDS làm có tính là ảnh thật không | `TMF-Shared/Marketing/Portfolio HDS/` (Vault Map ghi folder này có), render được dùng và gắn nhãn |
-| Q4 | Thông tin liên hệ còn đúng không, dùng email nào | Phone, địa chỉ, ABN, BDAA giữ như Jimdo; email `info@harrydesignstudio.com` |
-| Q5 | Ai quản trị nội dung | Quân tạo một tài khoản admin cho người HDS chỉ định; Quân giữ một tài khoản |
-| Q6 | Testimonial và Recruitment | Bỏ cả hai trang riêng (lý do ở mục 2) |
-| Q7 | Enquiry mới có gửi email báo HDS không | Có, qua Resend (gói miễn phí đủ dùng); nếu không, HDS phải vào `/admin` mới thấy |
-| Q8 | Gói Vercel và Supabase | Xem mục 13: đây là chuyện tiền, Dobby không tự chọn |
+| Mã | Câu hỏi | Lựa chọn đề xuất của Dobby | Quân đã chọn (07/12/2026) |
+| --- | --- | --- | --- |
+| Q1 | Hướng thẩm mỹ A, B hay C | B | B |
+| Q2 | Tên miền | `harrydesignstudio.com` (email trên trang cũ dùng tên miền này); chỉ gắn ở cổng ship | `harrydesignstudio.com` |
+| Q3 | Ảnh lấy ở đâu; render do HDS làm có tính là ảnh thật không | `TMF-Shared/Marketing/Portfolio HDS/` (Vault Map ghi folder này có), render được dùng và gắn nhãn | Portfolio HDS + render |
+| Q4 | Thông tin liên hệ còn đúng không, dùng email nào | Phone, địa chỉ, ABN, BDAA giữ như Jimdo; email `info@harrydesignstudio.com` | `info@harrydesignstudio.com`, còn lại giữ |
+| Q5 | Ai quản trị nội dung | Quân tạo một tài khoản admin cho người HDS chỉ định; Quân giữ một tài khoản | "cứ ghi mặc định default trước": tạm theo đề xuất, chốt sau |
+| Q6 | Testimonial và Recruitment | Bỏ cả hai trang riêng (lý do ở mục 2) | Bỏ cả hai trang |
+| Q7 | Enquiry mới có gửi email báo HDS không | Có, qua Resend (gói miễn phí đủ dùng); nếu không, HDS phải vào `/admin` mới thấy | Có, qua Resend |
+| Q8 | Gói Vercel và Supabase | Xem mục 13: đây là chuyện tiền, Dobby không tự chọn | chưa chọn |
 
 Thêm ba giả định nhỏ Dobby đã tự đặt, Quân chỉ cần nói nếu sai: (a) chỉ ghi suburb, không ghi số nhà; (b) bỏ Google Analytics, dùng Vercel Web Analytics (không cookie) nếu cần đếm lượt xem; (c) năm của bốn dự án chưa rõ sẽ để trống cho đến khi HDS điền trong trang quản trị.
 
@@ -277,7 +278,7 @@ Thêm ba giả định nhỏ Dobby đã tự đặt, Quân chỉ cần nói nế
 
 ## 13. Ba điều Quân cần biết trước khi duyệt
 
-1. **Repo GitHub `lphquan/hds-website` đang ở chế độ công khai.** Dobby mở trang repo mà không đăng nhập thì GitHub trả về mã 200, tức ai cũng xem được. Theo ràng buộc "không đăng gì công khai khi chưa duyệt", Dobby **chưa push** gì lên đó. Ghi chú nháp `2026-11-24 Đầu não cho project code` trong vault ghi các repo trong `E:\Claude Code\` là repo riêng tư, nên Dobby đề xuất Quân chuyển repo sang Private (trên GitHub: Settings → General → Danger Zone → Change visibility). Máy này cũng chưa đăng nhập `gh` (GitHub CLI), nên Dobby không tự kiểm hay đổi được.
+1. **Repo GitHub `lphquan/hds-website` đang ở chế độ công khai.** Dobby mở trang repo mà không đăng nhập thì GitHub trả về mã 200, tức ai cũng xem được. Quân đã chọn (07/12/2026, nút bấm): "Để công khai, cho push". Vì vậy mọi thứ trong repo, kể cả đặc tả này, ai cũng đọc được; khoá bí mật càng phải nằm ngoài git (ĐK5). Ghi chú nháp `2026-11-24 Đầu não cho project code` trong vault ghi các repo trong `E:\Claude Code\` là repo riêng tư, nên Dobby đề xuất Quân chuyển repo sang Private (trên GitHub: Settings → General → Danger Zone → Change visibility). Máy này cũng chưa đăng nhập `gh` (GitHub CLI), nên Dobby không tự kiểm hay đổi được.
 2. **Gói miễn phí của Vercel (Hobby) chỉ cho dùng phi thương mại.** Website của một doanh nghiệp như HDS thuộc diện thương mại, nên khi ra mắt thật cần gói Pro (khoảng 20 USD một tháng, theo bảng giá Dobby biết đến giữa năm 2026; cần xem lại giá hiện tại). Trong lúc dựng và chạy thử riêng thì gói Hobby dùng được. Đây là điều Dobby suy ra từ điều khoản của Vercel, chưa kiểm lại hôm nay.
 3. **Dự án Supabase gói miễn phí bị tạm dừng sau khoảng một tuần không có hoạt động.** Vì trang công khai lưu đệm, có thể nhiều ngày không có truy vấn nào chạm tới Supabase. Hai cách: lên gói Pro (khoảng 25 USD một tháng), hoặc đặt một lệnh hẹn giờ trên Vercel (Vercel Cron) gọi Supabase mỗi ngày một lần để giữ nó thức, cách này không tốn tiền. Dobby đề xuất cách thứ hai cho V1.
 
