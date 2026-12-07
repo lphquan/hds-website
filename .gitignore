@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env
+.env*.local
+*.log
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+.DS_Store

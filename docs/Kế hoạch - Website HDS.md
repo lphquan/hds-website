@@ -1,0 +1,84 @@
+---
+created: 2026-12-07
+---
+# Kế hoạch – Website HDS
+
+Đây là **tệp chỉ huy** của đợt dựng website HDS. Không phiên nào giữ toàn bộ đợt trong đầu: mọi phiên đọc tệp này trước (rồi `SPEC.md`), làm đúng chặng của mình, rồi ghi kết quả và trạng thái trở lại đây trước khi dừng.
+
+**Ai ghi gì vào tệp này.** Phiên làm việc chỉ ghi vào mục "Trạng thái", "Giả định" và "Nhật ký". Các mục khác là lộ trình Quân đã duyệt: chỉ sửa khi Quân duyệt, và ghi vào "Nhật ký" ngày giờ, đổi gì, Quân nói câu nào.
+
+Tệp này lập từ mẫu `E:\Fawkes\x\Templates\Kế hoạch đợt Template.md`, đặt trong repo theo lời Quân ("tạo một tệp kế hoạch trong repo"). Các cơ chế của vault (mã băm, `Cảnh báo gom.md`) không chạy trên repo này.
+
+# Đề bài
+
+> "Dựng website mới cho HDS (Harry Design Studio), một studio thiết kế nhà ở tại Sydney, theo kiểu portfolio: hình ảnh công trình là nhân vật chính, chữ ít và gọn." (Quân, 2026-12-07, phiên mở đầu; toàn văn đề bài gồm các mục "Việc cần làm", "Vì sao làm lại", "Yêu cầu", "Skill nên dùng", "Ràng buộc", "Điều kiện đạt" của tin nhắn đầu phiên, được tóm vào `SPEC.md` mục 1, 10, 11)
+
+# Định nghĩa
+
+Xem `SPEC.md` mục 0. Cách hiểu khác của đề bài cũng ở đó.
+
+# Phạm vi
+
+- **Trong đợt:** trang công khai (Home, Projects, Project, Services, About, Contact, Privacy), khu quản trị, Supabase (bảng, Storage, Auth, RLS), deploy trên Vercel ở chế độ preview, bản nháp privacy.
+- **Ngoài đợt:** xem `SPEC.md` mục 14.
+- **Không được mở hay không được ghi:** trong `C:\Users\User\OneDrive\HDS\`: `@ ACCOUNTANT`, `Litigation`, các folder `@inv…`, `TIEN_*.xlsx`, `2026/ss`, `2025/@office`. Không tệp tạm hay bản sao trên ổ `C:`. Không sửa vault `E:\Fawkes` nếu Quân không yêu cầu.
+
+# Điều kiện đạt (khoá lúc 14:32 ngày 2026-12-07)
+
+Xem `SPEC.md` mục 11 (ĐK1 đến ĐK9).
+
+# Giả định
+
+| Giả định | Dùng ở đâu | Quân xác nhận chưa |
+| --- | --- | --- |
+| Hướng thẩm mỹ B nếu Quân chưa chọn | Chặng 3 | chưa |
+| Chỉ ghi suburb, không ghi số nhà của dự án | Lược đồ, trang dự án | chưa |
+| Render do HDS làm được tính là ảnh thật, có nhãn "Render" | Ảnh | chưa |
+| Bỏ Google Analytics | Privacy, Performance | chưa |
+| Testimonial và Recruitment bỏ trang riêng | Cấu trúc trang | chưa |
+| Giữ Supabase thức bằng Vercel Cron thay vì gói Pro | Hạ tầng | chưa |
+
+# Lộ trình
+
+## Chặng 1 – Đặc tả (cổng 1 của vượt ải cho code)
+
+- **Việc:** viết `SPEC.md`; trả lời Q1–Q8.
+- **Sản phẩm:** `SPEC.md`.
+- **Người gác cổng:** Quân duyệt đặc tả.
+
+## Chặng 2 – Kế hoạch (cổng 2)
+
+- **Việc:** viết `tasks/plan.md` và `tasks/todo.md` bằng `/agent-skills:plan`, chia lát dọc nhỏ, mỗi lát gắn với điều kiện đạt.
+- **Người gác cổng:** Quân duyệt kế hoạch. Không viết code tính năng trước mốc này.
+
+## Chặng 3 trở đi – Dựng, kiểm, rà
+
+Sẽ điền khi kế hoạch được duyệt. Mỗi lát xong thì push lên GitHub (sau khi repo đã riêng tư).
+
+## Chặng cuối – Trình Quân duyệt (cổng ship)
+
+- **Gói trình duyệt:** bảng đối chiếu ĐK1–ĐK9 với bằng chứng, kết quả rà của agent riêng.
+- **Đường lui:** trang Jimdo cũ vẫn chạy cho đến khi tên miền được trỏ sang; trỏ lại DNS là quay về.
+- **Người liên quan cần báo:** Harry và người quản trị nội dung HDS (Quân chỉ định).
+- **Người gác cổng:** Quân.
+
+# Chủ tệp
+
+| Chặng | Phiên | Được ghi | Sản phẩm đặt ở |
+| --- | --- | --- | --- |
+| 1–2 | Dobby, một phiên một lúc | toàn repo | repo |
+
+Hai phiên không sửa cùng một tệp trong cùng một lượt.
+
+# Trạng thái
+
+| Chặng | Tình trạng | Cổng | Ghi chú |
+| --- | --- | --- | --- |
+| 1 – Đặc tả | bản nháp xong, chờ Quân duyệt | – | `SPEC.md` |
+| 2 – Kế hoạch | chưa bắt đầu | – | |
+
+- **Việc kế tiếp:** Quân đọc `SPEC.md`, trả lời Q1–Q8 và chuyển repo GitHub sang Private. Khi Quân nói "duyệt đặc tả", phiên tiếp theo ghi lời duyệt vào Nhật ký, cập nhật Giả định, rồi chạy `/agent-skills:plan` và DỪNG chờ Quân duyệt kế hoạch.
+
+# Nhật ký
+
+- 2026-12-07 14:32: Dobby đọc trang Jimdo (từ chối cookie không cần thiết), xem ba website tham khảo, viết `SPEC.md`, lập tệp này. Phát hiện repo GitHub đang công khai nên chưa push.
