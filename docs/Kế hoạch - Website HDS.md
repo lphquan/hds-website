@@ -77,7 +77,8 @@ Hai phiên không sửa cùng một tệp trong cùng một lượt.
 | --- | --- | --- | --- |
 | 1 – Đặc tả | xong | Quân duyệt 14:41 | `SPEC.md` |
 | 2 – Kế hoạch | xong | Quân duyệt 14:49 | `tasks/plan.md`, `tasks/todo.md` |
-| 3a – Bản nháp hai trang | xong, chờ Quân xem | Dobby tự soát | `app/page.tsx`, `app/projects/[slug]/page.tsx`, `lib/demo-projects.ts` |
+| 3a – Bản nháp hai trang | xong, chờ Quân xem | Dobby tự soát |
+| 3b – Trang /wix (dựng lại trang chủ Wix) | xong, chờ Quân xem | Dobby tự soát | `app/wix/page.tsx`, `app/wix/wix.module.css`, `components/wix-contact-form.tsx` | `app/page.tsx`, `app/projects/[slug]/page.tsx`, `lib/demo-projects.ts` |
 
 - **Việc kế tiếp:** Quân xem bản nháp hai trang (chạy `npm run build` rồi `npm run start`, mở http://localhost:3000; ảnh nằm ở `public/demo/`, không có trên git). Sau đó quay lại `tasks/todo.md` từ T1 (phần còn thiếu: Vitest, Playwright, GitHub Actions) và T2. Ghi chú cho T1: TypeScript 6 cần `noUncheckedSideEffectImports: false`; `.npmrc` (bộ nhớ đệm npm trên ổ E) không đưa lên git.
 
@@ -89,3 +90,4 @@ Hai phiên không sửa cùng một tệp trong cùng một lượt.
 - 2026-12-07 14:47: Dobby viết `tasks/plan.md`, `tasks/todo.md`; một agent riêng rà kế hoạch so với đặc tả, tìm ra lỗ hổng chèn thẳng vào `enquiries`, công cụ kiểm bị Deployment Protection chặn, mẫu lọc sai, thiếu trang Services và About; Dobby đã sửa kế hoạch theo các điểm đó.
 - 2026-12-07 14:49: Quân duyệt kế hoạch: "Duyệt kế hoạch". Dobby sửa `SPEC.md` theo ba chỗ trong `tasks/plan.md` (anon không chèn thẳng `enquiries`; mẫu lọc dùng `!inner` và client không cookie; vùng Sydney, Next.js từ 15.2.3). Bắt đầu chặng 3, việc T1.
 - 2026-12-07 15:10: Quân: "chỉ cần cho tôi 1 bản nháp 1-2 trang key để tôi show up trước. Còn lại có thể để sau". Dobby dựng trước Home và La Casa Rose Bay bằng dữ liệu tĩnh, theo hướng B. Folder `Portfolio HDS` không có trong TMF-Shared/Marketing; Quân chọn "Tải ảnh từ trang Jimdo". Dobby tải 21 ảnh vào `public/demo/` (bỏ qua trong git), không dùng hai tờ bản vẽ có dấu certifier. Đo: Home 83 từ; ảnh phủ 99% (1440×900) và 100% (375×812).
+- 2026-12-07 15:21: Quân hỏi dùng Wix (connector MCP) để sửa thẳng; Dobby trình ba cách (sửa thẳng Wix, Wix làm kho, giữ hướng cũ). Quân chốt: "thôi vẫn xài cách cũ nhưng bạn dựng lại 1 trang giống như có trên wix được không? làm nhanh nhé". Dobby đọc site Wix (chỉ đọc; site đã đăng ở moshuong.wixsite.com/harry-design-studio, gói Free, Editor thường) và dựng lại trang chủ ở `/wix`: giữ bố cục, chữ, màu, font Cormorant Garamond; Futura thay bằng Jost; mọi ảnh kho của Wix thay bằng ảnh thật HDS; form chưa gửi đi đâu. Hướng B ở `/` giữ nguyên.

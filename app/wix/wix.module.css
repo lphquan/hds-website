@@ -1,0 +1,334 @@
+/* Recreation of the Wix home page layout (moshuong.wixsite.com/harry-design-studio), with HDS photos only. */
+.page {
+  --navy: #002147;
+  --white: #ffffff;
+  --line: rgb(0 33 71 / 0.25);
+  background: var(--white);
+  color: var(--navy);
+  font-family: var(--font-wix-body), 'Futura', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.display {
+  font-family: var(--font-wix-display), 'Cormorant Garamond', serif;
+  font-weight: 300;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 70rem);
+  margin-inline: auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem clamp(1.25rem, 5vw, 4rem);
+}
+
+.logo {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--navy);
+  font-family: var(--font-wix-display), serif;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menu ul {
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  position: relative;
+  min-height: min(100svh, 56rem);
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(6px);
+  transform: scale(1.06);
+}
+
+.heroPanel {
+  position: relative;
+  width: min(100% - 2.5rem, 27rem);
+  margin: 4rem 0 4rem clamp(1.25rem, 8vw, 9rem);
+  padding: 2.25rem 2rem 2rem;
+  background: var(--white);
+}
+
+.heroPanel h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 4.6vw, 4.1rem);
+  line-height: 1.02;
+}
+
+.heroPanel hr {
+  margin: 1.75rem 0 1.25rem;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.heroPanel p {
+  margin: 0 0 1.5rem;
+  font-size: 0.95rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.button:hover {
+  background: #0b356a;
+}
+
+.about {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  padding: clamp(4rem, 10vw, 8rem) 0;
+}
+
+@media (min-width: 56rem) {
+  .about {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.about h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(3rem, 6vw, 5.1rem);
+  line-height: 1;
+}
+
+.about h3 {
+  margin: 0 0 1.25rem;
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+
+.about p {
+  margin: 0 0 2rem;
+  max-width: 34rem;
+}
+
+.framed {
+  padding: 1rem;
+  background: #eef1f4;
+}
+
+.framed img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.band img {
+  width: 100%;
+  height: clamp(16rem, 42vw, 34rem);
+  object-fit: cover;
+}
+
+.projects {
+  padding: clamp(4rem, 9vw, 7rem) 0;
+  text-align: center;
+}
+
+.projects h2 {
+  margin: 0 0 3rem;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid figure {
+  margin: 0;
+}
+
+.grid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.grid figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.contact {
+  padding: clamp(4rem, 9vw, 7rem) 0;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 94% 90%, rgb(204 85 0 / 0.55) 0%, rgb(204 85 0 / 0) 40%),
+    radial-gradient(circle at 6% 88%, rgb(44 62 80 / 0.99) 0%, rgb(44 62 80 / 0) 50%),
+    radial-gradient(circle at 6% 13%, rgb(179 179 179) 0%, rgb(179 179 179 / 0) 70%),
+    radial-gradient(circle at 94% 11%, rgb(184 115 51 / 0.7) 0%, rgb(184 115 51 / 0) 70%),
+    #7d848a;
+}
+
+.contactInner {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 56rem) {
+  .contactInner {
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+}
+
+.contact h2 {
+  margin: 0;
+  font-size: clamp(3rem, 6vw, 5.1rem);
+  line-height: 1;
+}
+
+.contact h3 {
+  margin: 0.5rem 0 0;
+  font-weight: 400;
+  font-size: 1.3rem;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+}
+
+.form input,
+.form textarea,
+.form select {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 0;
+  background: rgb(255 255 255 / 0.9);
+  color: var(--navy);
+  font: inherit;
+}
+
+.form textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.form button {
+  padding: 0.8rem;
+  border: 1px solid var(--white);
+  background: transparent;
+  color: var(--white);
+  font: inherit;
+  cursor: pointer;
+}
+
+.form button:hover {
+  background: rgb(255 255 255 / 0.15);
+}
+
+.note {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.quick {
+  padding: clamp(4rem, 9vw, 7rem) 0;
+}
+
+.quick h2 {
+  margin: 0 0 3rem;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  text-align: center;
+}
+
+.cols {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 56rem) {
+  .cols {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.cols h3 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.cols h4 {
+  margin: 0.4rem 0 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.cols p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.footer {
+  display: grid;
+  gap: 2rem;
+  padding: 3rem clamp(1.25rem, 5vw, 4rem);
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+@media (min-width: 56rem) {
+  .footer {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+.footer p {
+  margin: 0 0 0.35rem;
+}
