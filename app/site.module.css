@@ -1,17 +1,7 @@
-/* Recreation of the Wix home page layout (moshuong.wixsite.com/harry-design-studio), with HDS photos only. */
-.page {
-  --navy: #002147;
-  --white: #ffffff;
-  --line: rgb(0 33 71 / 0.25);
-  background: var(--white);
-  color: var(--navy);
-  font-family: var(--font-wix-body), 'Futura', sans-serif;
-  font-size: 1.05rem;
-  line-height: 1.5;
-}
+/* Site styles, following the HDS Wix site (moshuong.wixsite.com/harry-design-studio). Tokens are in globals.css. */
 
 .display {
-  font-family: var(--font-wix-display), 'Cormorant Garamond', serif;
+  font-family: var(--font-display), 'Cormorant Garamond', serif;
   font-weight: 300;
 }
 
@@ -28,14 +18,25 @@
 }
 
 .logo {
-  display: inline-grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 2px solid var(--navy);
-  font-family: var(--font-wix-display), serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-display), serif;
+  font-size: 1.35rem;
   font-weight: 500;
   text-decoration: none;
+}
+
+.mark {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+}
+
+@media (max-width: 30rem) {
+  .logo span {
+    display: none;
+  }
 }
 
 .menu ul {
@@ -107,7 +108,7 @@
 }
 
 .button:hover {
-  background: #0b356a;
+  background: var(--navy-hover);
 }
 
 .about {
@@ -142,7 +143,7 @@
 
 .framed {
   padding: 1rem;
-  background: #eef1f4;
+  background: var(--mist);
 }
 
 .framed img {
@@ -169,27 +170,46 @@
 
 .grid {
   display: grid;
-  gap: 1.25rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 2.5rem 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.grid figure {
-  margin: 0;
-}
-
-.grid img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-
-.grid figcaption {
-  margin-top: 0.6rem;
-  font-size: 0.9rem;
   text-align: left;
+}
+
+.card {
+  display: grid;
+  gap: 0.2rem;
+  text-decoration: none;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin-bottom: 0.6rem;
+  transition: opacity 0.2s;
+}
+
+.card:hover img {
+  opacity: 0.88;
+}
+
+.cardTitle {
+  font-family: var(--font-display), serif;
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+
+.card:hover .cardTitle {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.cardMeta {
+  font-size: 0.9rem;
 }
 
 .contact {
@@ -329,4 +349,84 @@
 
 .footer p {
   margin: 0 0 0.35rem;
+}
+
+/* Project page */
+.projectHead {
+  padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.projectHead h1 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  line-height: 1.02;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  font-size: 0.8rem;
+}
+
+.facts dd {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-size: 1.35rem;
+}
+
+.projectCover img {
+  width: 100%;
+  max-height: 88svh;
+  object-fit: cover;
+}
+
+.projectSummary {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0 0;
+}
+
+.projectSummary p {
+  max-width: 40rem;
+  margin: 0 0 1rem;
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  line-height: 1.4;
+}
+
+.projectSummary .note {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.9rem;
+}
+
+.gallery {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+
+@media (min-width: 48rem) {
+  .gallery {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.gallery figure {
+  margin: 0;
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.projectFoot {
+  padding: 0 0 clamp(3rem, 7vw, 5rem);
+  text-align: center;
 }

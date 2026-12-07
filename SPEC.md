@@ -299,6 +299,20 @@ Thêm ba giả định nhỏ Dobby đã tự đặt, Quân chỉ cần nói nế
 
 `frontend-design` (dựng hướng đã chọn), `site-architecture` (đã dùng cho mục 3), `copywriting` (chữ từng trang, Quân duyệt), `schema` (LocalBusiness, cho ĐK8), `privacy-compliance` (bản nháp privacy, cho ĐK9), `seo-audit` (trước cổng ship), `supabase` và `supabase-postgres-best-practices` (lược đồ và RLS), `security-and-hardening` (rà khoá và form).
 
+## 16. Thay đổi sau khi duyệt (ghi theo quyết định của Quân)
+
+Các mục dưới đây ghi lại quyết định Quân đưa ra sau khi duyệt đặc tả lúc 14:41. Phần nào chưa có quyết định thì ghi là câu hỏi mở, chưa sửa vào các mục trên.
+
+- **Bản nháp trước (15:10).** Quân: "chỉ cần cho tôi 1 bản nháp 1-2 trang key để tôi show up trước. Còn lại có thể để sau". Bản nháp dùng dữ liệu tĩnh trong `lib/portfolio.ts`; Supabase vào từ T2 như kế hoạch.
+- **Giao diện theo Wix thay cho hướng B (16:17).** Quân: "làm tiếp trang web HDS như bình thường. Dùng bản đã làm giao diện giống theo Wix". Giao diện toàn site theo site Wix của HDS: nền trắng, màu navy `#002147`, chữ tiêu đề Cormorant Garamond, chữ thân Jost (thay Futura, vì Futura không tự lưu trên server miễn phí được). Mục 4 (ba hướng A, B, C) không còn áp dụng. Trang `/wix` chuyển thành trang chủ `/`; địa chỉ `/wix` chuyển hướng về `/`.
+- **Nguồn ảnh và logo (16:17).** Quân: "hãy dùng logo và hình ảnh gốc trong folder này J:\Shared drives\TMF-Developer\HDS". Logo lấy từ `HDS logo-final-02.svg`. Ảnh chép bằng `scripts/import-portfolio.mjs` vào `public/projects/<slug>/` (thu nhỏ tối đa 2400 px, cắt viền đen, bỏ toàn bộ dữ liệu ẩn như GPS). Không dùng: bản vẽ có dấu certifier hoặc địa chỉ, ảnh chụp từ trên cao (lộ nhà hàng xóm), ảnh của công ty bất động sản (bản quyền của họ), ảnh khảo sát hiện trạng. Barley Twist House chỉ có ảnh render, trang ghi rõ là render. The Gables Oasis không có ảnh trong folder nên chưa đưa lên.
+- **Repo công khai chứa ảnh (15:24).** Quân: "thôi đưa lên repo đi". Ảnh dự án nằm trong repo GitHub công khai. Tên tệp gốc (có địa chỉ nhà) không đi vào repo.
+
+**Câu hỏi mở sinh ra từ các thay đổi trên:**
+
+- **ĐK2 (dưới 120 từ) va với chữ của trang Wix.** Trang chủ giữ nguyên chữ của Wix hiện có 268 từ. Cần Quân chọn: nới ĐK2, hay rút chữ trang chủ (đoạn About Us và Quick Links chuyển sang trang About và Services).
+- **ĐK1 (ảnh phủ màn hình đầu).** Ảnh vẫn phủ cả màn hình đầu, nhưng khung chữ trắng của Wix che khoảng một phần ba ảnh. Dobby coi là vẫn đạt, vì thứ đầu tiên thấy là ảnh có tiêu đề nằm trên, không phải một đoạn văn; Quân xác nhận khi xem.
+
 ## Câu hỏi còn mở
 
 Xem mục 12 (Q1 đến Q8) và mục 13.

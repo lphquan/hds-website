@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import styles from '@/app/wix/wix.module.css';
+import styles from '@/app/site.module.css';
 
 // Draft only: nothing is sent or stored. The real form (Supabase + privacy notice) is task T13.
-export function WixContactForm() {
+export function ContactForm() {
   const [tried, setTried] = useState(false);
 
   return (

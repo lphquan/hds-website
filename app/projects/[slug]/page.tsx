@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Enquire, SiteFooter, SiteHeader } from '@/components/site-chrome';
-import { getProject, projects, type DemoImage } from '@/lib/demo-projects';
+import { ContactSection, SiteFooter, SiteHeader } from '@/components/site-chrome';
+import { getProject, projects, type ProjectImage } from '@/lib/portfolio';
+import styles from '../../site.module.css';
 
 type Params = { slug: string };
 
 export function generateStaticParams(): Params[] {
-  return projects.filter((p) => p.hasPage).map((p) => ({ slug: p.slug }));
+  return projects.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -23,30 +24,16 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function ProjectPage({ params }: { params: Promise<Params> }) {
   const project = getProject((await params).slug);
   if (!project) notFound();
-
-  // Lay the gallery out as: one wide image, then a pair, repeating. Drawings always go full width.
-  const rows: DemoImage[][] = [];
-  let wideNext = true;
-  for (let i = 0; i < project.gallery.length; ) {
-    const img = project.gallery[i];
-    const next = project.gallery[i + 1];
-    if (wideNext || img.kind === 'drawing' || !next || next.kind === 'drawing') {
-      rows.push([img]);
-      i += 1;
-    } else {
-      rows.push([img, next]);
-      i += 2;
-    }
-    wideNext = !wideNext;
-  }
+  const [cover, ...gallery] = project.images;
+  const allRenders = project.images.every((i) => i.kind === 'render');
 
   return (
     <>
-      <SiteHeader solid />
+      <SiteHeader />
       <main>
-        <header className="project-head">
-          <h1>{project.title}</h1>
-          <dl className="facts">
+        <header className={`${styles.wrap} ${styles.projectHead}`}>
+          <h1 className={styles.display}>{project.title}</h1>
+          <dl className={styles.facts}>
             <div>
               <dt>Suburb</dt>
               <dd>{project.suburb}</dd>
@@ -64,54 +51,46 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           </dl>
         </header>
 
-        <div className="project-cover">
-          <Image
-            src={project.cover.src}
-            alt={project.cover.alt}
-            width={project.cover.width}
-            height={project.cover.height}
-            sizes="100vw"
-            priority
-          />
+        <div className={styles.projectCover}>
+          <Image src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} sizes="100vw" priority />
         </div>
 
-        {project.summary && (
-          <section className="project-summary" aria-label="About this project">
-            <p>{project.summary}</p>
+        {(project.summary || allRenders) && (
+          <section className={`${styles.wrap} ${styles.projectSummary}`} aria-label="About this project">
+            {project.summary && <p>{project.summary}</p>}
+            {allRenders && <p className={styles.note}>Images on this page are design renders.</p>}
           </section>
         )}
 
-        <section className="gallery" aria-label="Photographs">
-          {rows.map((row) =>
-            row.length === 2 ? (
-              <div className="gallery__pair" key={row[0].src}>
-                {row.map((img) => (
-                  <GalleryImage key={img.src} img={img} sizes="(min-width: 48rem) 50vw, 100vw" />
-                ))}
-              </div>
-            ) : (
-              <GalleryImage key={row[0].src} img={row[0]} sizes="100vw" />
-            ),
-          )}
+        <section className={`${styles.wrap} ${styles.gallery}`} aria-label="Images">
+          {gallery.map((image) => (
+            <GalleryImage key={image.src} image={image} />
+          ))}
         </section>
 
-        <nav className="project-foot" aria-label="More projects">
-          <Link href="/#projects">All projects</Link>
+        <nav className={`${styles.wrap} ${styles.projectFoot}`} aria-label="More projects">
+          <Link className={styles.button} href="/#projects">
+            All projects
+          </Link>
         </nav>
 
-        <Enquire />
+        <ContactSection />
       </main>
       <SiteFooter />
     </>
   );
 }
 
-function GalleryImage({ img, sizes }: { img: DemoImage; sizes: string }) {
-  const isDrawing = img.kind === 'drawing';
+function GalleryImage({ image }: { image: ProjectImage }) {
   return (
-    <figure className={isDrawing ? 'is-drawing' : undefined}>
-      <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes={sizes} />
-      {isDrawing && <figcaption>Massing study</figcaption>}
+    <figure>
+      <Image
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        sizes="(min-width: 48rem) 50vw, 100vw"
+      />
     </figure>
   );
 }

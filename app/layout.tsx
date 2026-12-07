@@ -1,22 +1,17 @@
 import type { Metadata, Viewport } from 'next';
-import { Figtree, Newsreader } from 'next/font/google';
+import { Cormorant_Garamond, Jost } from 'next/font/google';
 import './globals.css';
 
 // Fonts are downloaded at build time and served from this site; visitors' browsers never call Google.
-const display = Newsreader({
+// Futura (used on the Wix site) is not free to self-host, so Jost stands in as the closest geometric sans.
+const display = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['400', '500'],
-  style: ['normal', 'italic'],
+  weight: ['300', '400', '500'],
   variable: '--font-display',
   display: 'swap',
 });
 
-const body = Figtree({
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-body',
-  display: 'swap',
-});
+const body = Jost({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-body', display: 'swap' });
 
 export const metadata: Metadata = {
   title: 'Harry Design Studio | Residential design, Sydney',
@@ -26,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#1E2A30',
+  themeColor: '#002147',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
