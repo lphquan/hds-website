@@ -10,7 +10,11 @@ playwright-report/
 test-results/
 .lighthouseci/
 .DS_Store
-public/demo/
+# Stamped drawing sheets with certifier and assessor names: never publish
+public/demo/east-hill-3.jpg
+public/demo/park-view-3.jpg
+# Original with black letterbox bars; the cropped la-casa-1c.jpg is used instead
+public/demo/la-casa-1.jpg
 tsconfig.tsbuildinfo
 .npmrc
 next-env.d.ts

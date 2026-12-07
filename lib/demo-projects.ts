@@ -1,6 +1,6 @@
 // Static data for the first draft (two pages only). Replaced by Supabase in T2/T5.
-// Images live in public/demo/, which is git-ignored: they come from HDS's own Jimdo site
-// and are not published from this public repo.
+// Images live in public/demo/ and come from HDS's own public Jimdo site. Quân chose to commit them
+// (2026-12-07). Two stamped drawing sheets stay out of git: see .gitignore.
 
 export type DemoImage = {
   src: string;
